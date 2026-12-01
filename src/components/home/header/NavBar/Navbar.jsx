@@ -30,7 +30,7 @@ const Navbar = () => {
       position="sticky"
       elevation={0}
       sx={{
-         color: "#222",
+        color: "#222",
         background: `linear-gradient(to left, rgb(255, 244, 236) 50%,  rgb(61, 108, 159)500%)`,
       }}
     >
@@ -113,6 +113,9 @@ const Navbar = () => {
                 textTransform: "none",
                 whiteSpace: "nowrap",
               }}
+              onClick={() => {
+                navigate("/signin");
+              }}
             >
               Sign in
             </Button>
@@ -127,6 +130,9 @@ const Navbar = () => {
                 borderRadius: 1,
                 whiteSpace: "nowrap",
                 fontWeight: 600,
+              }}
+              onClick={() => {
+                navigate("/signin");
               }}
             >
               Create account
