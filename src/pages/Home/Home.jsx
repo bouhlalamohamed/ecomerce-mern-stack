@@ -1,11 +1,13 @@
- import { SearchBar } from "../../components/home/header/NavBar/SearchBar.jsx";
+import { SearchBar } from "../../components/home/header/NavBar/SearchBar.jsx";
 import { Box } from "@mui/material";
 import { useIsTabletOrMobile } from "../../resposiveHook/useResponsive";
 import { Typography } from "@mui/material";
 import HeaderTwo from "../../components/home/header/header2/HeaderTwo.jsx";
 import Categories from "../../components/home/categoriesProduct/Categories.jsx";
 import HeaderThree from "../../components/home/header/header3/HeaderThree.jsx";
-
+import { ProductCard } from "../../components/home/products/ProductCard.jsx";
+import { SignInPage } from "../signInOrCreateAccount/signInOrCreateAccount.jsx";
+import MobileBottomBar from "../../components/home/MobileBottomBar.jsx";
 const border = "1px solid red";
 export default function Home() {
   return (
@@ -46,6 +48,8 @@ export default function Home() {
           <HeaderThree />
         </>
       )}
+      <ProductCard />
+      {useIsTabletOrMobile() && <MobileBottomBar />}
     </Box>
   );
 }
