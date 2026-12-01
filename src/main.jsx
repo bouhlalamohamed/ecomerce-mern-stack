@@ -11,13 +11,16 @@ import {
 } from "react-router-dom";
 import Home from "./pages/Home/Home.jsx";
 import { store } from "./store/index.js";
+import {SignInPage} from "./pages/signInOrCreateAccount/signInOrCreateAccount.jsx";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
-    <Route path="/" element={<App />}>
-      <Route index element={<Home />} />
-       
-    </Route>
+    <>
+      <Route path="/" element={<App />}>
+        <Route index element={<Home />} />
+      </Route>
+      <Route path="/signin" element={<SignInPage />} />
+    </>
   )
 );
 
