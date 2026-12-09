@@ -6,9 +6,7 @@ import HeaderTwo from "../../components/home/header/header2/HeaderTwo.jsx";
 import Categories from "../../components/home/categoriesProduct/Categories.jsx";
 import HeaderThree from "../../components/home/header/header3/HeaderThree.jsx";
 import { ProductCard } from "../../components/home/products/ProductCard.jsx";
- 
- 
- 
+
 export default function Home() {
   return (
     <Box>
@@ -44,12 +42,12 @@ export default function Home() {
             </Box>
           </Box>
           <HeaderTwo />
-          <Categories />
+
           <HeaderThree />
         </>
       )}
       <ProductCard />
-      
+      <Categories />
     </Box>
   );
 }
