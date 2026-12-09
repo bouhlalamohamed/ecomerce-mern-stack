@@ -6,10 +6,13 @@ import LocalGroceryStoreOutlinedIcon from "@mui/icons-material/LocalGroceryStore
 import InsertCommentOutlinedIcon from "@mui/icons-material/InsertCommentOutlined";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import { useNavigate } from "react-router-dom";
+import {setShowCategories} from "../../store/showCategoriesSlice";
+import {  useDispatch } from "react-redux";
 
 export default function MobileBottomBar() {
   const [value, setValue] = useState(0);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   return (
     <Paper
@@ -53,6 +56,7 @@ export default function MobileBottomBar() {
       >
         <BottomNavigationAction label="Home" icon={<HomeOutlinedIcon />} />
         <BottomNavigationAction
+          onClick={() => dispatch(setShowCategories(true))}
           label="Categories"
           icon={<GridViewOutlinedIcon />}
         />
