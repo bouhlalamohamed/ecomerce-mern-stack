@@ -1,17 +1,15 @@
 import { useState } from "react";
-import {
-  BottomNavigation,
-  BottomNavigationAction,
-  Paper,
-} from "@mui/material";
-import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
- import GridViewOutlinedIcon from '@mui/icons-material/GridViewOutlined';
- import LocalGroceryStoreOutlinedIcon from '@mui/icons-material/LocalGroceryStoreOutlined';
-import InsertCommentOutlinedIcon from '@mui/icons-material/InsertCommentOutlined';
-import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
+import { BottomNavigation, BottomNavigationAction, Paper } from "@mui/material";
+import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+import GridViewOutlinedIcon from "@mui/icons-material/GridViewOutlined";
+import LocalGroceryStoreOutlinedIcon from "@mui/icons-material/LocalGroceryStoreOutlined";
+import InsertCommentOutlinedIcon from "@mui/icons-material/InsertCommentOutlined";
+import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
+import { useNavigate } from "react-router-dom";
 
 export default function MobileBottomBar() {
   const [value, setValue] = useState(0);
+  const navigate = useNavigate();
 
   return (
     <Paper
@@ -23,7 +21,7 @@ export default function MobileBottomBar() {
         right: 0,
         zIndex: 1200,
         borderTop: "1px solid #eee",
-       
+
         paddingBottom: "env(safe-area-inset-bottom)",
       }}
     >
@@ -53,12 +51,24 @@ export default function MobileBottomBar() {
           },
         }}
       >
-      
         <BottomNavigationAction label="Home" icon={<HomeOutlinedIcon />} />
-         <BottomNavigationAction label="Categories" icon={<GridViewOutlinedIcon />} />
-        <BottomNavigationAction label="Messages" icon={< InsertCommentOutlinedIcon/>} />
-      <BottomNavigationAction label="Cart" icon={<  LocalGroceryStoreOutlinedIcon />} />
-           <BottomNavigationAction label="My Alibaba" icon={<AccountCircleOutlinedIcon />} />  
+        <BottomNavigationAction
+          label="Categories"
+          icon={<GridViewOutlinedIcon />}
+        />
+        <BottomNavigationAction
+          label="Messages"
+          icon={<InsertCommentOutlinedIcon />}
+        />
+        <BottomNavigationAction
+          label="Cart"
+          icon={<LocalGroceryStoreOutlinedIcon />}
+        />
+        <BottomNavigationAction
+          label="My Pofile"
+          icon={<AccountCircleOutlinedIcon />}
+          onClick={() => navigate("signin")}
+        />
       </BottomNavigation>
     </Paper>
   );
