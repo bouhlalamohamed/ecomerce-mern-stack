@@ -37,7 +37,7 @@ export const SignInPage = () => {
           boxShadow: "0 12px 40px rgba(0,0,0,.10)",
         }}
       >
-        {/* الصورة والعبارات */}
+        {/* image and text */}
         <Box
           sx={{
             minHeight: { xs: 340, md: 520 },
@@ -51,7 +51,7 @@ export const SignInPage = () => {
          
         </Box>
 
-        {/* نموذج تسجيل الدخول */}
+        {/* login form */}
         <Stack
           spacing={1.5}
           sx={{
