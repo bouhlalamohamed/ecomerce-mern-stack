@@ -1,8 +1,8 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
 import { Provider } from "react-redux";
-import App from './App.jsx'
+import App from "./App.jsx";
 import {
   createBrowserRouter,
   createRoutesFromElements,
@@ -11,24 +11,25 @@ import {
 } from "react-router-dom";
 import Home from "./pages/Home/Home.jsx";
 import { store } from "./store/index.js";
-import {SignInPage} from "./pages/signInOrCreateAccount/signInOrCreateAccount.jsx";
+import { SignInPage } from "./pages/signInOrCreateAccount/signInOrCreateAccount.jsx";
+import { FilterProductsPage } from "./pages/filterProductsPage/filterProductsPage.jsx";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
     <>
       <Route path="/" element={<App />}>
         <Route index element={<Home />} />
+        <Route path="/filterProducts" element={<FilterProductsPage />} />
       </Route>
       <Route path="/signin" element={<SignInPage />} />
-    </>
-  )
+    </>,
+  ),
 );
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById("root")).render(
   <StrictMode>
-     <Provider store={store}>
+    <Provider store={store}>
       <RouterProvider router={router} />
-     </Provider>
-    
+    </Provider>
   </StrictMode>,
-)
+);
