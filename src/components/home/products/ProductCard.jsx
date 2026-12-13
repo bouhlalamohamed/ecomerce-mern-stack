@@ -6,7 +6,7 @@ import {
   Typography,
 } from "@mui/material";
 import ZoomInIcon from "@mui/icons-material/ZoomIn";
-import { useIsTabletOrMobile } from "../../../resposiveHook/useResponsive";
+import { useNavigate } from "react-router-dom";
 const border="3px solid red"
 const products = [
   { id: 1, name: "لابتوب محمول بشاشة عالية الجودة", price: 880 },
@@ -30,10 +30,12 @@ const products = [
   { id: 4, name: "لابتوب محمول بشاشة عالية الجودة", price: 880 },
 ];
 export const ProductCard=()=>{
+  const navigate = useNavigate();
   return (
-    <Box sx={{mt:7, display: "flex", gap: 2 ,flexWrap:"wrap",justifyContent:"center"}}>
+    <Box sx={{mt:7, display: "flex", gap: 2 ,flexWrap:"wrap",justifyContent:"center",}}>
       {products.map((produc,index) => (
     <Card
+    onClick={()=>{navigate(`/productDetail/${produc.id}`)}}
     key={index}
       elevation={7}
       sx={{
@@ -43,6 +45,7 @@ export const ProductCard=()=>{
         bgcolor: "#fff",
         fontFamily: "Arial, sans-serif",
          overflow: "hidden",
+         
       }}
     >
       <Box sx={{ position: "relative" }}>

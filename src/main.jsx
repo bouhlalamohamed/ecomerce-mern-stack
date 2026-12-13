@@ -13,6 +13,7 @@ import Home from "./pages/Home/Home.jsx";
 import { store } from "./store/index.js";
 import { SignInPage } from "./pages/signInOrCreateAccount/signInOrCreateAccount.jsx";
 import { FilterProductsPage } from "./pages/filterProductsPage/filterProductsPage.jsx";
+import { ProductDetail } from "./pages/productDetail/ProductDetail.jsx";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -22,6 +23,7 @@ const router = createBrowserRouter(
         <Route path="/filterProducts" element={<FilterProductsPage />} />
       </Route>
       <Route path="/signin" element={<SignInPage />} />
+      <Route path="/productDetail/:id" element={<ProductDetail />} />
     </>,
   ),
 );
