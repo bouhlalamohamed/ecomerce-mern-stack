@@ -20,6 +20,7 @@ import {
   GraphicEq,
   SpaOutlined,
 } from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
 
 const gallery = [
   { src: "/images/headphones-main.jpg", label: "Main view" },
@@ -47,6 +48,7 @@ const benefits = [
 ];
 
 export const ProductDetail =()=> {
+  const navigate = useNavigate();
   const [selectedImage, setSelectedImage] = useState(gallery[0]);
 
   return (
@@ -149,6 +151,9 @@ export const ProductDetail =()=> {
 
           <Stack spacing={1} sx={{ mt: 2 }}>
             <Button
+            onClick={() => {
+              navigate("/addToCart");
+            }}
               variant="contained"
               fullWidth
               sx={{
