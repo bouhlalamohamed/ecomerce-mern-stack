@@ -15,6 +15,7 @@ import { SignInPage } from "./pages/signInOrCreateAccount/signInOrCreateAccount.
 import { FilterProductsPage } from "./pages/filterProductsPage/filterProductsPage.jsx";
 import { ProductDetail } from "./pages/productDetail/ProductDetail.jsx";
 import { AddToCart } from "./pages/addToCart/AddToCart.jsx";
+import { ProfileDashboard } from "./pages/buyer/Buyer.jsx";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -22,6 +23,8 @@ const router = createBrowserRouter(
       <Route path="/" element={<App />}>
         <Route index element={<Home />} />
         <Route path="/filterProducts" element={<FilterProductsPage />} />
+        <Route path="/buyer" element={<ProfileDashboard />} />
+
       </Route>
       <Route path="/signin" element={<SignInPage />} />
       <Route path="/productDetail/:id" element={<ProductDetail />} />
