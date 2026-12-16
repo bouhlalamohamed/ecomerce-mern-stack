@@ -17,13 +17,16 @@ import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import { SearchBar } from "./SearchBar";
 import { Row2 } from "./Row2";
 import { useIsTabletOrMobile } from "../../../../resposiveHook/useResponsive";
+import { useLocation } from "react-router-dom";
 
 const ORANGE = "#ff6a00";
 const border = "1px solid #e70202";
 
 const Navbar = () => {
+  const location = useLocation();
   const navigate = useNavigate();
   const theme = useTheme();
+  console.log(location.pathname);
 
   return (
     <AppBar
@@ -143,7 +146,7 @@ const Navbar = () => {
 
       {/*  second row */}
 
-      {!useIsTabletOrMobile() && <Row2 />}
+      { useIsTabletOrMobile() || location.pathname === "/buyer" ? null : <Row2 />}  
     </AppBar>
   );
 };
